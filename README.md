@@ -16,3 +16,5 @@
 - 场景由 OpenStreetMap 数据程序化生成：地图数据 © OpenStreetMap 贡献者，按 [ODbL](https://www.openstreetmap.org/copyright) 许可使用；
   `assets/` 里由这些数据派生的文件同样按 ODbL 提供。
 - 渲染使用 [three.js](https://threejs.org) r170（MIT 许可，已打包在 `dist/game.js` 中）。
+- `assets/tex/` 里的表面贴图（砖、石材、屋瓦、沥青、草地、树皮等 18 套）来自 [Poly Haven](https://polyhaven.com)，CC0；
+  由 1K 原图重新压缩。作者：Rob Tuytel、Charlotte Baglioni、Amal Kumar、Dimitrios Savva、Dario Barresi、Jenelle van Heerden、eye-candy.xyz。
