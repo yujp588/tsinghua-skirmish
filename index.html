@@ -51,12 +51,30 @@ input[type=range] { width: 130px; accent-color: var(--accent); }
 #scope { position: absolute; inset: 0; display: none; background: radial-gradient(circle at 50% 50%, transparent 0, transparent min(34vh, 34vw), #000 min(34.6vh, 34.6vw)); }
 #scope::before, #scope::after { content: ""; position: absolute; background: #000; }
 #scope::before { left: 0; right: 0; top: 50%; height: 1px; } #scope::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+#flashwhite { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 #vignette { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle, transparent 55%, rgba(200, 40, 30, 0.55)); }
 #dmg-arcs { position: absolute; left: 50%; top: 50%; }
 #dmg-arcs .arc { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; border-radius: 50%; border: 5px solid transparent; border-right-color: rgba(255, 80, 60, 0.9); }
 .box { position: absolute; background: rgba(14, 12, 18, 0.55); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
-#status { left: 22px; bottom: 20px; display: flex; align-items: baseline; gap: 10px; }
-#status b { font-size: 38px; font-weight: 800; } #status.low b { color: #ff7a66; } #status span { color: var(--muted); font-size: 13px; }
+#status { left: 22px; bottom: 20px; display: flex; align-items: baseline; gap: 18px; }
+#status > div { display: flex; align-items: baseline; gap: 8px; }
+#status b { font-size: 38px; font-weight: 800; } #status.low #hp { color: #ff7a66; } #status span { color: var(--muted); font-size: 13px; }
+#armor-row b { font-size: 26px; color: #a9cbff; } #armor-row.none { display: none !important; }
+#money { left: 22px; bottom: 96px; font-size: 22px; font-weight: 800; color: #9be08a; display: none; padding: 5px 14px; }
+#money span { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 10px; }
+#moneypop { position: absolute; left: 26px; bottom: 140px; display: flex; flex-direction: column-reverse; gap: 2px; font-size: 13.5px; font-weight: 700; }
+#moneypop div { color: #9be08a; transition: opacity 0.4s; } #moneypop div.neg { color: #ff8a75; }
+#nades { margin-top: 5px; font-size: 12px; color: var(--muted); display: flex; gap: 10px; justify-content: flex-end; } #nades .on { color: var(--ink); font-weight: 700; } #nades .none { opacity: 0.35; }
+#buy { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; pointer-events: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px 14px; width: min(900px, 96vw); max-height: 92vh; overflow: auto; text-shadow: none; }
+#buy .buy-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; } #buy .buy-head b { font-size: 20px; } #buy .buy-head span { color: var(--muted); font-size: 13px; }
+#buy .buy-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } #buy h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+#buy .buy-item { display: grid; grid-template-columns: 22px 1fr auto; column-gap: 8px; text-align: left; width: 100%; margin-bottom: 7px; padding: 8px 10px; }
+#buy .buy-item kbd { grid-row: span 2; align-self: center; font-family: inherit; font-size: 12px; color: var(--muted); }
+#buy .buy-item b { font-size: 14.5px; } #buy .buy-item .pr { color: #9be08a; font-weight: 700; } #buy .buy-item small { grid-column: 2 / 4; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+#buy .buy-item.no { opacity: 0.42; } #buy .buy-item.owned { border-color: rgba(155, 224, 138, 0.7); }
+#buy-msg { color: #ffb36b; min-height: 18px; font-size: 13px; margin-top: 4px; }
+#report { left: 50%; top: 36%; transform: translateX(-50%); display: none; font-size: 13px; min-width: 320px; padding: 10px 16px; }
+#report h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; } #report table { border-collapse: collapse; width: 100%; } #report td { padding: 2px 8px 2px 0; } #report td.n { text-align: right; } #report .k { color: #ffd35a; }
 #gun { right: 22px; bottom: 20px; text-align: right; }
 #gun b { font-size: 38px; font-weight: 800; } #gun i { font-style: normal; color: var(--muted); font-size: 18px; margin-left: 6px; }
 #weapon { font-size: 13px; color: var(--muted); }
@@ -75,8 +93,8 @@ input[type=range] { width: 130px; accent-color: var(--accent); }
 #scoreboard { position: absolute; inset: 0; display: none; }
 .sb-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 26px; }
 .sb-team h3 { margin: 0 0 8px; } .sb-team table { border-collapse: collapse; font-size: 14px; min-width: 240px; }
-.sb-team th, .sb-team td { text-align: left; padding: 4px 12px 4px 0; } .sb-team th { color: var(--muted); font-weight: 400; font-size: 12px; }
-.sb-team tr.dead td { color: #8d8593; } .sb-team tr.me td { font-weight: 700; }
+.sb-team th, .sb-team td { text-align: left; padding: 4px 12px 4px 0; white-space: nowrap; } .sb-team th { color: var(--muted); font-weight: 400; font-size: 12px; }
+.sb-team tr.dead td { color: #8d8593; } .sb-team tr.me td { font-weight: 700; } .sb-team td.r, .sb-team th.r { text-align: right; } .sb-team td.m { color: #9be08a; }
 #place { left: 50%; top: 16px; transform: translateX(-50%); font-size: 17px; font-weight: 700; padding: 8px 18px; }
 #roam-help { left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 12.5px; color: #ddd4e2; }
 #teleport .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 60vh; overflow: auto; }
@@ -96,6 +114,9 @@ input[type=range] { width: 130px; accent-color: var(--accent); }
 #t-pause { right: calc(12px + env(safe-area-inset-right)); top: 8px; width: 46px; height: 46px; font-size: 12px; }
 #t-score { right: calc(66px + env(safe-area-inset-right)); top: 8px; width: 46px; height: 46px; font-size: 12px; }
 #t-loadout { left: 50%; top: 104px; transform: translateX(-50%); display: none; }
+#t-buy { left: 50%; top: 104px; transform: translateX(-50%); display: none; }
+#t-nade { right: calc(214px + env(safe-area-inset-right)); bottom: 118px; display: none; }
+#t-nadesel { right: calc(214px + env(safe-area-inset-right)); bottom: 184px; width: 44px; height: 44px; font-size: 12px; display: none; }
 #t-fly { right: calc(66px + env(safe-area-inset-right)); top: 8px; display: none; }
 #t-tp { right: calc(150px + env(safe-area-inset-right)); top: 8px; display: none; }
 #joy { position: absolute; width: 124px; height: 124px; margin: -62px 0 0 -62px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(20, 16, 26, 0.22); display: none; }
@@ -111,7 +132,9 @@ body.touch #radar { width: 112px; height: 112px; left: calc(10px + env(safe-area
 body.touch #top { top: 6px; padding: 3px 12px; gap: 10px; } body.touch #top .team { min-width: 56px; } body.touch #top .team b { font-size: 20px; } body.touch #timer { font-size: 17px; min-width: 64px; }
 body.touch #cap { top: 58px; width: 220px; padding: 4px 10px; } body.touch #cap-label { font-size: 11.5px; margin-bottom: 3px; }
 body.touch #feed { right: calc(122px + env(safe-area-inset-right)); top: 8px; font-size: 11.5px; }
-body.touch #status { left: 50%; bottom: 6px; transform: translateX(-112%); padding: 3px 12px; } body.touch #status b { font-size: 24px; }
+body.touch #status { left: 50%; bottom: 6px; transform: translateX(-112%); padding: 3px 12px; gap: 10px; } body.touch #status b { font-size: 24px; } body.touch #armor-row b { font-size: 18px; }
+body.touch #money { left: calc(12px + env(safe-area-inset-left)); bottom: auto; top: 128px; font-size: 15px; } body.touch #money span { display: none; } body.touch #moneypop { left: calc(14px + env(safe-area-inset-left)); bottom: auto; top: 160px; flex-direction: column; font-size: 11.5px; }
+body.touch #nades { display: none; } body.touch #buy { padding: 10px 12px; } body.touch #buy .buy-item { padding: 5px 8px; margin-bottom: 4px; } body.touch #buy .buy-item small { display: none; } body.touch #buy kbd { display: none; } body.touch #buy .buy-item { grid-template-columns: 1fr auto; }
 body.touch #gun { right: auto; left: 50%; bottom: 6px; transform: translateX(6%); padding: 3px 12px; text-align: left; white-space: nowrap; } body.touch #gun b { font-size: 24px; } body.touch #gun i { font-size: 14px; } body.touch #weapon { font-size: 11px; }
 body.touch #fps { right: auto; left: calc(12px + env(safe-area-inset-left)); bottom: auto; top: 124px; }
 body.touch #msg { top: 24%; } body.touch #msg-main { font-size: 24px; } body.touch #msg-sub { font-size: 13px; }
@@ -133,6 +156,7 @@ body.touch .sb-wrap { padding: 10px 14px; gap: 14px; } body.touch .sb-team table
 </head>
 <body>
 <canvas id="view"></canvas>
+<div id="flashwhite"></div>
 
 <div id="hud">
   <div id="vignette"></div><div id="dmg-arcs"></div>
@@ -155,8 +179,12 @@ body.touch .sb-wrap { padding: 10px 14px; gap: 14px; } body.touch .sb-team table
     <div id="place" class="box">清华园</div>
     <div id="roam-help" class="box">W A S D 移动 · Shift 快走 · 空格 跳 / 上升 · F 切换飞行 · M 传送到地标 · Esc 菜单</div>
   </div>
-  <div id="status" class="box"><b id="hp">100</b><span>状态</span></div>
-  <div id="gun" class="box"><div><b id="ammo">30</b><i id="reserve">/ 90</i></div><div id="weapon"></div><div id="slots"></div></div>
+  <div id="status" class="box"><div><b id="hp">100</b><span>生命</span></div><div id="armor-row" class="none"><b id="armor">0</b><span id="armor-label">护甲</span></div></div>
+  <div id="money" class="box"><b id="money-v">¥ 0</b><span id="buy-hint"></span></div>
+  <div id="moneypop"></div>
+  <div id="gun" class="box"><div><b id="ammo">30</b><i id="reserve">/ 90</i></div><div id="weapon"></div><div id="slots"></div><div id="nades"></div></div>
+  <div id="report" class="box"></div>
+  <div id="buy"></div>
   <div id="fps"></div>
   <div id="click-hint" class="box" style="left:50%;top:60%;transform:translateX(-50%);display:none;font-size:16px">点击画面继续（按 Esc 暂停）</div>
   <div id="scoreboard"></div>
@@ -178,7 +206,8 @@ body.touch .sb-wrap { padding: 10px 14px; gap: 14px; } body.touch .sb-team table
       <label>难度 <select id="opt-difficulty"><option value="easy">新兵</option><option value="normal" selected>普通</option><option value="hard">老兵</option><option value="elite">精英</option></select></label>
       <label>每队人数 <select id="opt-size"><option>3</option><option selected>5</option><option>7</option></select></label>
       <label>你的队伍 <select id="opt-team"><option value="0">蓝队（先进攻）</option><option value="1">红队（先防守）</option></select></label>
-      <label>主武器 <select id="opt-primary"><option value="rifle">QR-7 步枪</option><option value="smg">风隼 冲锋枪</option><option value="shotgun">霰-12 霰弹枪</option><option value="sniper">苍鹰 狙击枪</option></select></label>
+      <label>玩法 <select id="opt-mode"><option value="eco" selected>经济对抗（每回合用经费购买武器、护甲和投掷物）</option><option value="quick">快速对抗（自选主武器，每回合满护甲和三枚投掷物）</option></select></label>
+      <label id="lbl-primary">主武器 <select id="opt-primary"><option value="rifle">QR-7 步枪</option><option value="smg">风隼 冲锋枪</option><option value="shotgun">霰-12 霰弹枪</option><option value="sniper">苍鹰 狙击枪</option></select></label>
       <label>胜利回合 <select id="opt-rounds"><option>3</option><option selected>5</option><option>8</option></select></label>
     </div>
     <div class="row">
@@ -191,15 +220,17 @@ body.touch .sb-wrap { padding: 10px 14px; gap: 14px; } body.touch .sb-team table
     <h2 class="touch-only">触屏操作</h2>
     <div class="keys touch-only">
       左半屏拖动：移动（轻推是静步，推到底是跑）。右半屏拖动：转视角，按住“开火”时也能拖动瞄准。<br>
-      按钮：开火、跳、蹲（再点一下站起）、弹（换弹）、切枪、镜（狙击枪）、分（计分板）、暂停。准备阶段可点“换主武器”。<br>
+      按钮：开火、跳、蹲（再点一下站起）、弹（换弹）、切枪、镜（狙击枪）、投（投掷当前投掷物，上方小按钮切换种类）、分（计分板）、暂停。经济对抗在回合开始时点“购买”，快速对抗可点“换主武器”。<br>
       默认开启“自动开火”和“辅助瞄准”：准星靠近对手时会自动射击并轻微吸附，可在上面的设置里关掉。<br>
       规则：进攻方在据点圈内累计停留约 12 秒且圈内没有防守方即占领；任一方全员出局或时间耗尽也会结束回合。
     </div>
     <h2 class="desktop-only">按键</h2>
     <div class="keys desktop-only">
       <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动　<kbd>鼠标</kbd> 瞄准　<kbd>左键</kbd> 开火　<kbd>右键</kbd> 狙击镜　<kbd>R</kbd> 换弹　<kbd>1</kbd><kbd>2</kbd> / <kbd>Q</kbd> 切换武器<br>
-      <kbd>空格</kbd> 跳　<kbd>C</kbd> 蹲（更准；也可用 Ctrl，但浏览器里 Ctrl+W 会关闭标签页）　<kbd>Shift</kbd> 静步　<kbd>Tab</kbd> 计分板　<kbd>B</kbd> 准备阶段更换主武器　<kbd>Esc</kbd> 暂停<br>
-      规则：进攻方在据点圈内累计停留约 12 秒且圈内没有防守方即占领；任一方全员出局或时间耗尽也会结束回合。中途双方交换攻防。
+      <kbd>空格</kbd> 跳　<kbd>C</kbd> 蹲（更准；也可用 Ctrl，但浏览器里 Ctrl+W 会关闭标签页）　<kbd>Shift</kbd> 静步　<kbd>Tab</kbd> 计分板　<kbd>Esc</kbd> 暂停<br>
+      <kbd>B</kbd> 购买菜单（经济对抗，回合开始后在出生点附近可用；菜单里按数字键快速购买）　<kbd>G</kbd> 投掷（按住 <kbd>Shift</kbd> 为低抛）　<kbd>4</kbd> 切换投掷物：烟雾弹 / 闪光弹 / 训练手雷　<kbd>F</kbd> 检视武器<br>
+      规则：进攻方在据点圈内累计停留约 12 秒且圈内没有防守方即占领；任一方全员出局或时间耗尽也会结束回合。中途双方交换攻防，经费重置。<br>
+      经济：回合胜利每人 +3000，失利 +1400 起（连败递增，最多 +3400），淘汰对手按武器奖励（霰弹枪最高、狙击枪最低）；存活者保留装备进入下一回合。
     </div>
     <p class="credit">非官方作品，与清华大学无关。场景由 OpenStreetMap 数据程序化生成：地图数据 © OpenStreetMap 贡献者（ODbL）。渲染使用 three.js（MIT）。表面贴图来自 Poly Haven（CC0）。</p>
   </div>
@@ -242,6 +273,9 @@ body.touch .sb-wrap { padding: 10px 14px; gap: 14px; } body.touch .sb-team table
   <button id="t-score" class="tbtn">分</button>
   <button id="t-pause" class="tbtn">暂停</button>
   <button id="t-loadout" class="tbtn pill">换主武器</button>
+  <button id="t-buy" class="tbtn pill">购买</button>
+  <button id="t-nade" class="tbtn">投</button>
+  <button id="t-nadesel" class="tbtn">烟</button>
   <button id="t-fly" class="tbtn pill">飞行</button>
   <button id="t-tp" class="tbtn pill">传送</button>
 </div>
